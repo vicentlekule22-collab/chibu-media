@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Start a Project | Chibu Media</title>
+    <meta name="description"
+        content="Tell Chibu Media about your creative project. Choose your service, explain your needs and send a project enquiry.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#751020">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind configuration -->
+    <script>
+        window.tailwind = window.tailwind || {};
+
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        chibu: {
+                            red: '#E31B35',
+                            deep: '#751020',
+                            dark: '#101114',
+                            ink: '#191A1F',
+                            paper: '#F7F6F4',
+                            muted: '#777780'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Playfair Display', 'serif']
+                    },
+                    boxShadow: {
+                        soft: '0 18px 55px rgba(16,17,20,.10)',
+                        red: '0 16px 35px rgba(227,27,53,.22)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js" defer></script>
+
+</head>
+
+
+<body class="bg-white font-sans text-chibu-dark antialiased">
+
+    <!-- SHARED HEADER -->
+
+    <div id="site-header-mount"></div>
+
+
+
+
+
+    <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+
+    <footer class="border-t border-black/10 bg-white">
+
+        <div
+            class="mx-auto flex max-w-6xl flex-col justify-between gap-5 px-5 py-7 sm:px-8 md:flex-row md:items-center">
+
+            <div>
+                <a href="index.html" class="text-xl font-extrabold tracking-[-.055em] text-chibu-dark">
+                    CHIBU <span class="text-chibu-red">MEDIA</span>
+                </a>
+
+                <p class="mt-1 text-[8px] font-semibold tracking-[.13em] text-chibu-muted">
+                    CREATIVE STUDIO IN TANZANIA
+                </p>
+            </div>
+
+
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-[10px] font-medium text-chibu-muted">
+
+                <a href="index.html" class="hover:text-chibu-red">Home</a>
+                <a href="services.html" class="hover:text-chibu-red">Services</a>
+                <a href="portfolio.html" class="hover:text-chibu-red">Portfolio</a>
+                <a href="privacy.html" class="hover:text-chibu-red">Privacy</a>
+                <a href="terms.html" class="hover:text-chibu-red">Terms</a>
+
+            </div>
+
+
+            <p class="text-[9px] text-chibu-muted">
+                © <span id="current-year"></span> Chibu Media.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+       QUESTIONNAIRE JAVASCRIPT
+       ===================================================== -->
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const form = document.getElementById('project-form');
+
+            if (!form) return;
+
+
+            /* -----------------------------------------------
+               ELEMENTS
+               ----------------------------------------------- */
+
+            const panels = Array.from(
+                document.querySelectorAll('[data-step-panel]')
+            );
+
+            const projectTypeButtons = document.querySelectorAll(
+                '[data-project-type]'
+            );
+
+            const deliverableContainer = document.getElementById(
+                'deliverable-options'
+            );
+
+            const previousButton = document.getElementById('previous-step');
+            const nextButton = document.getElementById('next-step');
+            const submitButton = document.getElementById('submit-project');
+
+            const progressBar = document.getElementById('progress-bar');
+            const progressContainer = document.getElementById('progress-container');
+            const progressPercentage = document.getElementById('progress-percentage');
+            const stepCounter = document.getElementById('step-counter');
+
+            const projectTypeError = document.getElementById('project-type-error');
+
+            const budgetAmountWrapper = document.getElementById('budget-amount-wrapper');
+
+            const totalSteps = panels.length;
+            const whatsappBusinessNumber = '255719847951';
+
+            let currentStep = 0;
+            let selectedProjectType = '';
+            let selectedDeliverables = new Set();
+
+
+            /* -----------------------------------------------
+               PROJECT TYPE OPTIONS AND DELIVERABLES
+               ----------------------------------------------- */
+
+            const deliverables = {
+
+                'Graphic Design & Branding': [
+                    'Logo design',
+                    'Complete brand identity',
+                    'Social media graphics',
+                    'Posters and flyers',
+                    'Brochures and company profiles',
+                    'Business cards and stationery',
+                    'Packaging design',
+                    'Other graphic design'
+                ],
+
+                'Video Production': [
+                    'Promotional video',
+                    'Commercial / advertisement',
+                    'Corporate video',
+                    'Event coverage',
+                    'Interviews and documentaries',
+                    'Social media videos / reels',
+                    'Product video',
+                    'Other video project'
+                ],
+
+                'Photography': [
+                    'Product photography',
+                    'Corporate photography',
+                    'Portrait photography',
+                    'Event photography',
+                    'Food and hospitality photography',
+                    'Commercial photography',
+                    'Lifestyle photography',
+                    'Other photography'
+                ],
+
+                'Multiple Creative Services': [
+                    'Logo and brand identity',
+                    'Graphic design',
+                    'Video production',
+                    'Photography',
+                    'Social media content',
+                    'Marketing campaign',
+                    'Complete creative package',
+                    'Other requirements'
+                ],
+
+                'Not Sure Yet': [
+                    'Branding and design guidance',
+                    'Marketing and promotion',
+                    'Video and visual storytelling',
+                    'Photography and imagery',
+                    'Creative consultation',
+                    'I need help choosing'
+                ]
+
+            };
+
+
+            /* -----------------------------------------------
+               DISPLAY DELIVERABLE OPTIONS
+               ----------------------------------------------- */
+
+            function renderDeliverables() {
+
+                const options = deliverables[selectedProjectType] || [];
+
+                selectedDeliverables.clear();
+
+                deliverableContainer.innerHTML = options.map((option, index) => `
+
+          <button
+            type="button"
+            data-deliverable="${option}"
+            aria-pressed="false"
+            class="deliverable-choice flex min-h-[48px] items-center gap-3 rounded-sm border border-black/10 px-4 py-3 text-left text-[10px] font-medium text-chibu-dark transition hover:border-chibu-deep"
+          >
+
+            <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-black/20 text-white">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="h-3 w-3">
+                <path d="m5 12 4 4L19 6"/>
+              </svg>
+            </span>
+
+            <span>${option}</span>
+
+          </button>
+
+        `).join('');
+
+
+                deliverableContainer
+                    .querySelectorAll('[data-deliverable]')
+                    .forEach(button => {
+
+                        button.addEventListener('click', function () {
+
+                            const value = button.dataset.deliverable;
+
+                            if (selectedDeliverables.has(value)) {
+                                selectedDeliverables.delete(value);
+                                button.setAttribute('aria-pressed', 'false');
+                            } else {
+                                selectedDeliverables.add(value);
+                                button.setAttribute('aria-pressed', 'true');
+                            }
+
+                            updateDeliverableStyles();
+
+                        });
+
+                    });
+
+            }
+
+
+            /* -----------------------------------------------
+               SELECTED DELIVERABLE STYLING
+               ----------------------------------------------- */
+
+            function updateDeliverableStyles() {
+
+                deliverableContainer
+                    .querySelectorAll('[data-deliverable]')
+                    .forEach(button => {
+
+                        const active =
+                            button.getAttribute('aria-pressed') === 'true';
+
+                        button.classList.toggle('bg-chibu-paper', active);
+                        button.classList.toggle('border-chibu-deep', active);
+                        button.classList.toggle('text-chibu-deep', active);
+
+                        const checkbox = button.querySelector('span');
+
+                        if (checkbox) {
+                            checkbox.classList.toggle('border-chibu-deep', active);
+                            checkbox.classList.toggle('bg-chibu-deep', active);
+                        }
+
+                    });
+
+            }
+
+
+            /* -----------------------------------------------
+               PROJECT TYPE SELECTION
+               ----------------------------------------------- */
+
+            projectTypeButtons.forEach(button => {
+
+                button.addEventListener('click', function () {
+
+                    selectedProjectType = button.dataset.projectType;
+
+                    projectTypeButtons.forEach(option => {
+
+                        const active = option === button;
+
+                        option.setAttribute(
+                            'aria-pressed',
+                            String(active)
+                        );
+
+                        option.classList.toggle('border-chibu-deep', active);
+                        option.classList.toggle('bg-chibu-paper', active);
+                        option.classList.toggle('ring-1', active);
+                        option.classList.toggle('ring-chibu-deep', active);
+
+                    });
+
+                    projectTypeError.classList.add('hidden');
+
+                    renderDeliverables();
+
+                });
+
+            });
+
+
+            /* -----------------------------------------------
+               BUDGET CONDITIONAL FIELD
+               ----------------------------------------------- */
+
+            const budgetRadios = document.querySelectorAll(
+                'input[name="budget-status"]'
+            );
+
+            budgetRadios.forEach(radio => {
+
+                radio.addEventListener('change', function () {
+
+                    const showAmount =
+                        radio.value === 'I have a budget in mind' &&
+                        radio.checked;
+
+                    budgetAmountWrapper.classList.toggle(
+                        'hidden',
+                        !showAmount
+                    );
+
+                });
+
+            });
+
+            const budgetAmount = document.getElementById('budget-amount');
+
+            budgetRadios.forEach(radio => {
+
+                radio.addEventListener('change', function () {
+
+                    budgetAmountWrapper.classList.toggle(
+                        'hidden',
+                        !document.querySelector(
+                            'input[name="budget-status"]:checked'
+                        ) ||
+                        document.querySelector(
+                            'input[name="budget-status"]:checked'
+                        ).value !== 'I have a budget in mind'
+                    );
+
+                });
+
+            });
+
+
+            /* -----------------------------------------------
+               SHOW QUESTION
+               ----------------------------------------------- */
+
+            function showStep(index) {
+
+                currentStep = Math.max(
+                    0,
+                    Math.min(index, totalSteps - 1)
+                );
+
+                panels.forEach((panel, panelIndex) => {
+
+                    panel.classList.toggle(
+                        'hidden',
+                        panelIndex !== currentStep
+                    );
+
+                });
+
+
+                const percentage = Math.round(
+                    ((currentStep + 1) / totalSteps) * 100
+                );
+
+                stepCounter.textContent =
+                    `Question ${currentStep + 1} of ${totalSteps}`;
+
+                progressPercentage.textContent = `${percentage}%`;
+
+                progressBar.style.width = `${percentage}%`;
+
+                progressContainer.setAttribute(
+                    'aria-valuenow',
+                    String(percentage)
+                );
+
+                previousButton.classList.toggle(
+                    'invisible',
+                    currentStep === 0
+                );
+
+                nextButton.classList.toggle(
+                    'hidden',
+                    currentStep === totalSteps - 1
+                );
+
+                submitButton.classList.toggle(
+                    'hidden',
+                    currentStep !== totalSteps - 1
+                );
+
+                submitButton.classList.toggle(
+                    'inline-flex',
+                    currentStep === totalSteps - 1
+                );
+
+                if (currentStep === totalSteps - 1) {
+                    submitButton.textContent = 'Prepare WhatsApp Enquiry ↗';
+                }
+
+            }
+
+
+            /* -----------------------------------------------
+               VALIDATE CURRENT QUESTION
+               ----------------------------------------------- */
+
+            function validateCurrentStep() {
+
+                const currentPanel = panels[currentStep];
+
+
+                if (currentStep === 0) {
+
+                    if (!selectedProjectType) {
+                        projectTypeError.classList.remove('hidden');
+                        return false;
+                    }
+
+                }
+
+
+                if (currentStep === 2 || currentStep === 3 || currentStep === 4) {
+
+                    const requiredFields =
+                        currentPanel.querySelectorAll('[required]');
+
+                    for (const field of requiredFields) {
+
+                        if (!field.value.trim()) {
+
+                            field.focus();
+                            field.reportValidity();
+
+                            return false;
+
+                        }
+
+                        if (!field.checkValidity()) {
+
+                            field.focus();
+                            field.reportValidity();
+
+                            return false;
+
+                        }
+
+                    }
+
+                }
+
+
+                return true;
+
+            }
+
+
+            /* -----------------------------------------------
+               NEXT QUESTION
+               ----------------------------------------------- */
+
+            nextButton.addEventListener('click', function () {
+
+                if (!validateCurrentStep()) return;
+
+                showStep(currentStep + 1);
+
+                document.getElementById('project-questionnaire')
+                    .scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+            });
+
+
+            /* -----------------------------------------------
+               PREVIOUS QUESTION
+               ----------------------------------------------- */
+
+            previousButton.addEventListener('click', function () {
+
+                showStep(currentStep - 1);
+
+                document.getElementById('project-questionnaire')
+                    .scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+            });
+
+
+            /* -----------------------------------------------
+               WHATSAPP MESSAGE BUILDER
+               ----------------------------------------------- */
+
+            form.addEventListener('submit', function (event) {
+
+                event.preventDefault();
+
+                if (!validateCurrentStep()) return;
+
+
+                const getValue = id =>
+                    document.getElementById(id)?.value.trim() || 'Not provided';
+
+
+                const budgetStatus = document.querySelector(
+                    'input[name="budget-status"]:checked'
+                )?.value || 'Not provided';
+
+
+                const budgetDetails =
+                    budgetAmount.value.trim();
+
+
+                const deadline = getValue('deadline');
+
+                const selectedOutput = selectedDeliverables.size
+                    ? Array.from(selectedDeliverables).join(', ')
+                    : 'Not specified';
+
+
+                const message = [
+
+                    'Hello Chibu Media!',
+
+                    '',
+
+                    'I would like to make a project enquiry.',
+
+                    '',
+
+                    'PROJECT OVERVIEW',
+                    '------------------------------',
+                    `Project Type: ${selectedProjectType}`,
+                    `Required Services: ${selectedOutput}`,
+                    `Business / Project: ${getValue('business-name')}`,
+
+                    '',
+
+                    'PROJECT DETAILS',
+                    '------------------------------',
+                    `Main Goal: ${getValue('project-purpose')}`,
+                    `Target Audience: ${getValue('target-audience')}`,
+                    `Project Description: ${getValue('project-description')}`,
+                    `Reference Link: ${getValue('reference-link')}`,
+
+                    '',
+
+                    'TIMING AND BUDGET',
+                    '------------------------------',
+                    `Preferred Start: ${getValue('timeline')}`,
+                    `Specific Deadline: ${deadline}`,
+                    `Budget: ${budgetStatus}`,
+                    `Estimated Amount: ${budgetDetails || 'Not provided'}`,
+
+                    '',
+
+                    'CONTACT INFORMATION',
+                    '------------------------------',
+                    `Name: ${getValue('full-name')}`,
+                    `WhatsApp / Phone: ${getValue('whatsapp-number')}`,
+                    `Email: ${getValue('email-address')}`,
+                    `Location: ${getValue('contact-location')}`,
+                    `Preferred Contact Method: ${getValue('preferred-contact')}`,
+
+                    '',
+
+                    'Thank you. I look forward to discussing my project with you.'
+
+                ].join('\n');
+
+
+                const whatsappURL =
+                    `https://wa.me/${whatsappBusinessNumber}?text=${encodeURIComponent(message)}`;
+
+
+                /*
+                 * Open directly from the user's submit action.
+                 * No automatic message is sent.
+                 */
+
+                const openedWindow = window.open(
+                    whatsappURL,
+                    '_blank',
+                    'noopener,noreferrer'
+                );
+
+
+                if (!openedWindow) {
+
+                    window.location.href = whatsappURL;
+
+                }
+
+            });
+
+
+            /* -----------------------------------------------
+               CURRENT YEAR
+               ----------------------------------------------- */
+
+            const year = document.getElementById('current-year');
+
+            if (year) {
+                year.textContent = new Date().getFullYear();
+            }
+
+
+            /* -----------------------------------------------
+               INITIALIZE
+               ----------------------------------------------- */
+
+            showStep(0);
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
